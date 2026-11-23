@@ -12,9 +12,15 @@ class Region extends Model
         'is_active',
     ];
 
-    // Satu regional dapat memiliki banyak pengajuan
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+        ];
+    }
+
     public function paymentRequests(): HasMany
     {
-        return $this->hasMany('App\\Models\\PaymentRequest');
+        return $this->hasMany(PaymentRequest::class);
     }
 }

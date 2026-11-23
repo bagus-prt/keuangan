@@ -7,6 +7,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ApprovalHistory extends Model
 {
+    protected $hidden = [
+        'signature_path',
+    ];
+
+    protected $appends = [
+        'signature_url',
+    ];
+
     protected $fillable = [
         'payment_request_id',
         'approver_id',
@@ -24,6 +32,18 @@ class ApprovalHistory extends Model
             'cycle_number' => 'integer',
             'acted_at' => 'datetime',
         ];
+    }
+
+    public function getSignatureUrlAttribute(): ?string
+    {
+        if (! $this->signature_path) {
+            return null;
+        }
+
+        return route('payment-requests.approval-histories.signature', [
+            $this->payment_request_id,
+            $this->getKey(),
+        ]);
     }
 
     // Pengajuan yang diproses

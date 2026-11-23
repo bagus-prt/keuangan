@@ -7,6 +7,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Disbursement extends Model
 {
+    protected $hidden = [
+        'proof_file',
+    ];
+
+    protected $appends = [
+        'proof_url',
+    ];
+
     protected $fillable = [
         'payment_request_id',
         'recorded_by',
@@ -22,6 +30,14 @@ class Disbursement extends Model
             'transferred_amount' => 'decimal:2',
             'transferred_at' => 'datetime',
         ];
+    }
+
+    public function getProofUrlAttribute(): string
+    {
+        return route('payment-requests.disbursements.proof', [
+            $this->payment_request_id,
+            $this->getKey(),
+        ]);
     }
 
     // Pengajuan yang dicairkan

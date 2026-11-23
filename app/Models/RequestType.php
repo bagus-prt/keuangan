@@ -13,9 +13,22 @@ class RequestType extends Model
         'is_active',
     ];
 
-    // Satu jenis pengajuan dapat digunakan oleh banyak pengajuan
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+        ];
+    }
+
+    /**
+     * Satu jenis pengajuan dapat digunakan
+     * oleh banyak pengajuan pembayaran.
+     */
     public function paymentRequests(): HasMany
     {
-        return $this->hasMany('App\\Models\\PaymentRequest', 'request_type_id');
+        return $this->hasMany(
+            PaymentRequest::class,
+            'request_type_id'
+        );
     }
 }

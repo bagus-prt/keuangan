@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\Role;
-use App\Models\Region;
 use App\Models\Project;
+use App\Models\Region;
 use App\Models\RequestType;
+use App\Models\Role;
+use Illuminate\Database\Seeder;
 
 class InitialDataSeeder extends Seeder
 {
@@ -17,7 +17,7 @@ class InitialDataSeeder extends Seeder
             'PM' => 'Project Manager',
             'Admin Finance' => 'Administrator Finance',
             'PM Office' => 'Project Management Office',
-            'Head Admin Office' => 'Kepala Administrasi Kantor',
+            'Head Admin Finance' => 'Kepala Administrasi Kantor',
             'Owner' => 'Pemilik Perusahaan',
             'Administrator Sistem' => 'Pengelola sistem aplikasi',
         ];

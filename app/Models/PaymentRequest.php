@@ -20,6 +20,7 @@ class PaymentRequest extends Model
         'account_number',
         'activity_description',
         'status',
+        'current_stage',
         'submission_cycle',
         'submitted_at',
     ];
