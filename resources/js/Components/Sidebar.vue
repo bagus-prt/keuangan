@@ -12,6 +12,7 @@ import {
 } from 'lucide-vue-next';
 
 import { getNavigationByRole } from '../Config/navigation';
+import maragaLogo from '../Pages/Auth/images/maraga-logo.png';
 
 const props = defineProps({
     collapsed: {
@@ -120,27 +121,19 @@ const initials = computed(() => {
             <Link
                 href="/dashboard"
                 class="flex min-w-0 items-center gap-2"
+                aria-label="Maraga Finance"
                 @click="closeMobile"
             >
-                <div
-                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#12853F]"
-                >
-                    <span class="text-xl font-extrabold text-white">M</span>
-                </div>
-
-                <div v-if="!collapsed" class="min-w-0">
-                    <h1
-                        class="truncate text-[14px] font-extrabold tracking-tight text-[#111A2B]"
-                    >
-                        Maraga Finance
-                    </h1>
-
-                    <p
-                        class="text-[9px] font-semibold tracking-[0.7px] text-[#7B8492]"
-                    >
-                        PROJECT OPERATIONS
-                    </p>
-                </div>
+                <span class="relative block h-8 w-10 shrink-0 overflow-hidden">
+                    <img
+                        :src="maragaLogo"
+                        alt=""
+                        class="absolute -top-[20%] -left-[10%] h-auto w-[340%] max-w-none"
+                    />
+                </span>
+                <h1 v-if="!collapsed" class="truncate text-[14px] font-extrabold tracking-tight text-[#111A2B]">
+                    Maraga Finance
+                </h1>
             </Link>
 
             <button

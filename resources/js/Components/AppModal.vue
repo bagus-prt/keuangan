@@ -14,7 +14,7 @@ const props = defineProps({
     size: {
         type: String,
         default: 'sm',
-        validator: (value) => ['sm', 'lg'].includes(value),
+        validator: (value) => ['sm', 'lg', 'wide'].includes(value),
     },
 });
 
@@ -25,6 +25,7 @@ const dialog = ref(null);
 const sizeClasses = {
     sm: 'max-w-[480px]',
     lg: 'max-w-[640px]',
+    wide: 'app-modal-wide max-w-6xl',
 };
 
 function close() {
@@ -93,5 +94,16 @@ onMounted(() => syncDialog(props.open));
 <style scoped>
 dialog::backdrop {
     background: rgba(17, 26, 43, 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .app-modal-wide[open] {
+        animation: app-modal-in 160ms ease-out;
+    }
+}
+
+@keyframes app-modal-in {
+    from { opacity: 0; transform: scale(0.985); }
+    to { opacity: 1; transform: scale(1); }
 }
 </style>

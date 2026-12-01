@@ -71,7 +71,7 @@ export const menuRegistry = {
         label: 'Laporan',
         icon: ChartNoAxesCombined,
         href: '/reports',
-        enabled: false,
+        enabled: true,
     },
 
     masterData: {

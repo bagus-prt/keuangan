@@ -2,17 +2,8 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
-import {
-    ArrowRight,
-    Eye,
-    EyeOff,
-    LockKeyhole,
-    Mail,
-    ShieldCheck,
-    AlertCircle,
-    CheckCircle2,
-    Workflow,
-} from 'lucide-vue-next';
+import { Eye, EyeOff } from 'lucide-vue-next';
+import logo from './images/maraga-logo.png';
 
 const showPassword = ref(false);
 const attempted = ref(false);
@@ -104,363 +95,173 @@ const submit = () => {
 <template>
     <Head title="Masuk - Maraga Finance" />
 
-    <main class="min-h-screen bg-[#F6F8F9] text-[#111A2B]">
-        <div class="grid min-h-screen lg:grid-cols-2">
+    <main class="login-scene relative isolate grid min-h-dvh grid-rows-[1fr_auto_1fr] overflow-hidden px-4 text-white sm:px-8 lg:px-12">
+        <header class="flex items-start pt-6 pb-5 sm:pt-8">
+            <div class="login-logo relative w-40 sm:w-48">
+                <img :src="logo" width="2160" height="720" alt="Bintang Maraga Lintas Media" class="block h-auto w-full" />
+            </div>
+        </header>
 
-            <!-- PANEL INFORMASI -->
-            <section
-                class="relative hidden overflow-hidden bg-[#F0F4F1]
-                       px-12 py-12 lg:flex lg:flex-col
-                       lg:justify-between xl:px-20"
-            >
-                <div class="flex items-center gap-3">
-                    <div
-                        class="flex h-11 w-11 items-center justify-center
-                               rounded-xl bg-[#12853F] text-white"
-                    >
-                        <Workflow :size="23" />
+        <div class="login-card mx-auto w-full max-w-[390px] rounded-2xl border border-white/20 px-6 py-9 shadow-2xl backdrop-blur-md sm:px-8 sm:py-11">
+            <header class="mb-7 text-center">
+                <h1 class="font-serif text-[clamp(1.2rem,6vw,1.8rem)] leading-tight font-semibold whitespace-nowrap">
+                    MARAGA FINANCE
+                </h1>
+                <p class="mt-2 text-xs text-white/80">Selamat datang. Silakan masuk ke sistem.</p>
+            </header>
+
+            <p v-if="serverError" role="alert" class="mb-4 rounded-md border border-red-300/35 bg-red-950/50 p-3 text-sm text-red-100">
+                {{ serverError }}
+            </p>
+
+            <form novalidate @submit.prevent="submit">
+                <div class="grid gap-4">
+                    <div>
+                        <label for="email" class="mb-1.5 block text-sm font-medium">Alamat Email</label>
+                        <input
+                            id="email"
+                            v-model="form.email"
+                            class="login-input"
+                            type="email"
+                            autocomplete="username"
+                            placeholder="nama@perusahaan.com"
+                            :aria-invalid="!!emailError"
+                            :aria-describedby="emailError ? 'email-error' : undefined"
+                            @input="clearLoginErrors"
+                            @blur="touched.email = true"
+                        />
+                        <p v-if="emailError" id="email-error" role="alert" class="mt-1.5 text-xs text-red-200">
+                            {{ emailError }}
+                        </p>
                     </div>
 
                     <div>
-                        <p class="text-lg font-bold tracking-tight">
-                            Maraga Finance
-                        </p>
-                        <p class="text-xs text-[#68776D]">
-                            PT Maraga Lintas Media
-                        </p>
-                    </div>
-                </div>
-
-                <div class="max-w-lg">
-                    <div
-                        class="mb-8 inline-flex items-center gap-2
-                               rounded-full border border-[#DCE7DF]
-                               bg-white px-4 py-2 text-xs
-                               font-medium text-[#12853F]"
-                    >
-                        <ShieldCheck :size="15" />
-                        Sistem Internal Perusahaan
-                    </div>
-
-                    <h1
-                        class="text-4xl font-bold leading-tight
-                               tracking-tight xl:text-5xl"
-                    >
-                        Kelola pembayaran proyek
-                        <span class="text-[#12853F]">
-                            lebih terstruktur.
-                        </span>
-                    </h1>
-
-                    <p
-                        class="mt-6 max-w-md text-base leading-7
-                               text-[#68776D]"
-                    >
-                        Satu sistem untuk pengajuan, pemeriksaan,
-                        persetujuan, dan pencairan pembayaran
-                        operasional proyek.
-                    </p>
-
-                    <div
-                        class="mt-12 rounded-2xl border border-[#DFE9E1]
-                               bg-white p-6 shadow-sm"
-                    >
-                        <div class="mb-6 flex items-center gap-3">
-                            <div
-                                class="flex h-10 w-10 items-center
-                                       justify-center rounded-xl
-                                       bg-[#EAF5ED] text-[#12853F]"
-                            >
-                                <Workflow :size="20" />
-                            </div>
-
-                            <div>
-                                <p class="text-sm font-semibold">
-                                    Alur Pembayaran Proyek
-                                </p>
-                                <p class="text-xs text-[#7B8492]">
-                                    Proses terintegrasi dan terdokumentasi
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-3 gap-3">
-                            <div
-                                v-for="(item, index) in [
-                                    'Pengajuan',
-                                    'Persetujuan',
-                                    'Pencairan'
-                                ]"
-                                :key="item"
-                                class="rounded-xl border border-[#E6EAED]
-                                       bg-[#FAFCFA] px-3 py-4 text-center"
-                            >
-                                <div
-                                    class="mx-auto mb-3 flex h-9 w-9
-                                           items-center justify-center
-                                           rounded-full bg-[#EAF5ED]
-                                           text-sm font-bold text-[#12853F]"
-                                >
-                                    {{ index + 1 }}
-                                </div>
-                                <p class="text-xs font-medium">
-                                    {{ item }}
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <p class="text-xs text-[#89978D]">
-                    © {{ new Date().getFullYear() }}
-                    PT Maraga Lintas Media
-                </p>
-            </section>
-
-            <!-- PANEL LOGIN -->
-            <section
-                class="flex min-h-screen items-center justify-center
-                       bg-white px-5 py-12 sm:px-10"
-            >
-                <div class="w-full max-w-[420px]">
-
-                    <div class="mb-10 lg:hidden">
-                        <div class="flex items-center gap-3">
-                            <div
-                                class="flex h-11 w-11 items-center
-                                       justify-center rounded-xl
-                                       bg-[#12853F] text-white"
-                            >
-                                <Workflow :size="23" />
-                            </div>
-                            <span class="text-lg font-bold">
-                                Maraga Finance
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="mb-9">
-                        <div
-                            class="mb-5 flex h-12 w-12 items-center
-                                   justify-center rounded-xl
-                                   bg-[#EAF5ED] text-[#12853F]"
-                        >
-                            <LockKeyhole :size="24" />
-                        </div>
-
-                        <h2
-                            class="text-3xl font-bold tracking-tight
-                                   text-[#111A2B]"
-                        >
-                            Selamat datang kembali
-                        </h2>
-
-                        <p class="mt-3 text-sm leading-6 text-[#7B8492]">
-                            Masukkan email dan password akun perusahaan
-                            untuk melanjutkan.
-                        </p>
-                    </div>
-
-                    <!-- Kesalahan umum -->
-                    <div
-                        v-if="serverError"
-                        role="alert"
-                        class="mb-6 flex gap-3 rounded-xl
-                               border border-red-200 bg-red-50
-                               p-4 text-sm text-red-700"
-                    >
-                        <AlertCircle :size="19" class="shrink-0" />
-                        <span>{{ serverError }}</span>
-                    </div>
-
-                    <form
-                        novalidate
-                        @submit.prevent="submit"
-                        class="space-y-5"
-                    >
-                        <!-- EMAIL -->
-                        <div>
-                            <label
-                                for="email"
-                                class="mb-2 block text-sm
-                                       font-semibold text-[#111A2B]"
-                            >
-                                Alamat Email
-                            </label>
-
-                            <div class="relative">
-                                <Mail
-                                    :size="18"
-                                    class="pointer-events-none absolute
-                                           left-4 top-1/2
-                                           -translate-y-1/2
-                                           text-[#9AA3AF]"
-                                />
-
-                                <input
-                                    id="email"
-                                    v-model="form.email"
-                                    type="email"
-                                    autocomplete="username"
-                                    placeholder="nama@perusahaan.com"
-                                    :aria-invalid="!!emailError"
-                                    aria-describedby="email-error"
-                                    @input="clearLoginErrors"
-                                    @blur="touched.email = true"
-                                    class="h-12 w-full rounded-xl
-                                           border bg-white pl-12 pr-4
-                                           text-sm text-[#111A2B]
-                                           outline-none transition
-                                           placeholder:text-[#A0A8B4]
-                                           focus:ring-4"
-                                    :class="
-                                        emailError
-                                            ? 'border-red-400 focus:border-red-500 focus:ring-red-100'
-                                            : 'border-[#DFE5E8] focus:border-[#12853F] focus:ring-[#12853F]/10'
-                                    "
-                                />
-                            </div>
-
-                            <p
-                                v-if="emailError"
-                                id="email-error"
-                                role="alert"
-                                class="mt-2 flex items-start gap-1.5
-                                       text-xs text-red-600"
-                            >
-                                <AlertCircle :size="14" class="shrink-0" />
-                                {{ emailError }}
-                            </p>
-                        </div>
-
-                        <!-- PASSWORD -->
-                        <div>
-                            <label
-                                for="password"
-                                class="mb-2 block text-sm
-                                       font-semibold text-[#111A2B]"
-                            >
-                                Password
-                            </label>
-
-                            <div class="relative">
-                                <LockKeyhole
-                                    :size="18"
-                                    class="pointer-events-none absolute
-                                           left-4 top-1/2
-                                           -translate-y-1/2
-                                           text-[#9AA3AF]"
-                                />
-
-                                <input
-                                    id="password"
-                                    v-model="form.password"
-                                    :type="showPassword ? 'text' : 'password'"
-                                    autocomplete="current-password"
-                                    placeholder="Masukkan password"
-                                    :aria-invalid="!!passwordError"
-                                    aria-describedby="password-error"
-                                    @input="clearLoginErrors"
-                                    @blur="touched.password = true"
-                                    class="h-12 w-full rounded-xl
-                                           border bg-white pl-12 pr-12
-                                           text-sm text-[#111A2B]
-                                           outline-none transition
-                                           placeholder:text-[#A0A8B4]
-                                           focus:ring-4"
-                                    :class="
-                                        passwordError
-                                            ? 'border-red-400 focus:border-red-500 focus:ring-red-100'
-                                            : 'border-[#DFE5E8] focus:border-[#12853F] focus:ring-[#12853F]/10'
-                                    "
-                                />
-
-                                <button
-                                    type="button"
-                                    @click="showPassword = !showPassword"
-                                    :aria-label="
-                                        showPassword
-                                            ? 'Sembunyikan password'
-                                            : 'Tampilkan password'
-                                    "
-                                    class="absolute right-4 top-1/2
-                                           -translate-y-1/2
-                                           text-[#9AA3AF]
-                                           hover:text-[#12853F]"
-                                >
-                                    <EyeOff
-                                        v-if="showPassword"
-                                        :size="19"
-                                    />
-                                    <Eye v-else :size="19" />
-                                </button>
-                            </div>
-
-                            <p
-                                v-if="passwordError"
-                                id="password-error"
-                                role="alert"
-                                class="mt-2 flex items-start gap-1.5
-                                       text-xs text-red-600"
-                            >
-                                <AlertCircle :size="14" class="shrink-0" />
-                                {{ passwordError }}
-                            </p>
-                        </div>
-
-                        <!-- REMEMBER -->
-                        <label
-                            class="flex cursor-pointer items-center
-                                   gap-3 text-sm text-[#4B5667]"
-                        >
+                        <label for="password" class="mb-1.5 block text-sm font-medium">Password</label>
+                        <div class="relative">
                             <input
-                                v-model="form.remember"
-                                type="checkbox"
-                                class="h-4 w-4 accent-[#12853F]"
+                                id="password"
+                                v-model="form.password"
+                                class="login-input pr-12"
+                                :type="showPassword ? 'text' : 'password'"
+                                autocomplete="current-password"
+                                placeholder="Masukkan password"
+                                :aria-invalid="!!passwordError"
+                                :aria-describedby="passwordError ? 'password-error' : undefined"
+                                @input="clearLoginErrors"
+                                @blur="touched.password = true"
                             />
-                            Ingat saya
-                        </label>
-
-                        <!-- SUBMIT -->
-                        <button
-                            type="submit"
-                            :disabled="form.processing"
-                            class="flex h-12 w-full items-center
-                                   justify-center gap-2 rounded-xl
-                                   bg-[#12853F] text-sm font-semibold
-                                   text-white transition
-                                   hover:bg-[#0E6F34]
-                                   focus-visible:outline-2
-                                   focus-visible:outline-offset-2
-                                   focus-visible:outline-[#12853F]
-                                   disabled:cursor-not-allowed
-                                   disabled:opacity-60"
-                        >
-                            <span>
-                                {{
-                                    form.processing
-                                        ? 'Memverifikasi akun...'
-                                        : 'Masuk ke Sistem'
-                                }}
-                            </span>
-
-                            <ArrowRight
-                                v-if="!form.processing"
-                                :size="18"
-                            />
-                        </button>
-                    </form>
-
-                    <div
-                        class="mt-9 flex items-center justify-center
-                               gap-2 border-t border-[#EEF0F2]
-                               pt-7 text-xs text-[#9AA3AF]"
-                    >
-                        <ShieldCheck :size="16" />
-                        Akses hanya untuk pengguna terdaftar
+                            <button
+                                type="button"
+                                class="absolute inset-y-0 right-0 grid w-11 cursor-pointer place-items-center rounded-r-md text-white/65 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-200"
+                                :aria-label="showPassword ? 'Sembunyikan password' : 'Tampilkan password'"
+                                aria-controls="password"
+                                @click="showPassword = !showPassword"
+                            >
+                                <EyeOff v-if="showPassword" :size="18" aria-hidden="true" />
+                                <Eye v-else :size="18" aria-hidden="true" />
+                            </button>
+                        </div>
+                        <p v-if="passwordError" id="password-error" role="alert" class="mt-1.5 text-xs text-red-200">
+                            {{ passwordError }}
+                        </p>
                     </div>
                 </div>
-            </section>
+
+                <label class="mt-3 flex w-fit cursor-pointer items-center gap-2 text-sm">
+                    <input v-model="form.remember" type="checkbox" class="size-4 accent-[#2e7957] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-200" />
+                    Ingat saya
+                </label>
+
+                <button
+                    type="submit"
+                    :disabled="form.processing"
+                    class="mt-6 min-h-10 w-full cursor-pointer rounded-md border border-[#65947a]/50 bg-[#24543f] px-4 py-2 text-sm font-semibold transition-colors hover:bg-[#2e6a4e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-200 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                    {{ form.processing ? 'Memverifikasi akun...' : 'Masuk' }}
+                </button>
+            </form>
+
+            <p class="mt-6 border-t border-white/15 pt-5 text-center text-xs text-white/75">
+                Akses hanya untuk pengguna terdaftar
+            </p>
         </div>
+
+        <footer class="self-end pt-5 pb-5 text-center text-xs text-white/75 sm:pb-6">
+            &copy; {{ new Date().getFullYear() }} PT Maraga Lintas Media
+        </footer>
     </main>
 </template>
+
+<style scoped>
+.login-scene {
+    background: linear-gradient(160deg, #929e9f 0%, #58666a 52%, #141c1d 100%);
+}
+
+.login-scene::before,
+.login-scene::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: '';
+    pointer-events: none;
+}
+
+.login-scene::before {
+    background: url('./images/building.png') center 64% / cover no-repeat;
+    filter: saturate(0.48);
+}
+
+.login-scene::after {
+    background: linear-gradient(180deg, rgb(11 20 24 / 20%), rgb(7 13 12 / 22%) 40%, rgb(5 9 7 / 80%));
+}
+
+.login-logo {
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 26%));
+}
+
+.login-logo::after {
+    position: absolute;
+    inset: 0;
+    background: white;
+    clip-path: inset(0 0 0 33%);
+    mask: url('./images/maraga-logo.png') center / 100% 100% no-repeat;
+    content: '';
+    pointer-events: none;
+}
+
+.login-card {
+    background: linear-gradient(160deg, rgb(22 30 30 / 68%), rgb(8 13 11 / 88%));
+    color-scheme: dark;
+}
+
+.login-input {
+    width: 100%;
+    min-height: 2.625rem;
+    padding-block: 0.5rem;
+    padding-inline-start: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 0.375rem;
+    background: rgb(6 10 8 / 87%);
+    color: white;
+    font-size: 0.875rem;
+}
+
+.login-input::placeholder {
+    color: rgb(255 255 255 / 64%);
+}
+
+.login-input[aria-invalid='true'] {
+    border-color: #fca5a5;
+}
+
+.login-input:focus-visible {
+    outline: 2px solid #a7f3d0;
+    outline-offset: 1px;
+}
+
+@media (max-width: 639px) {
+    .login-scene::before {
+        background-position: center 73%;
+    }
+}
+</style>

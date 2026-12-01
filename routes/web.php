@@ -2,11 +2,13 @@
 
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\RegionController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\RequestTypeController;
 // Authentication
 use App\Http\Controllers\Admin\UserManagementController;
 // Administrator Sistem
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PaymentRequests\ApprovalDecisionController;
 use App\Http\Controllers\PaymentRequests\DisbursementController;
 use App\Http\Controllers\PaymentRequests\DisbursementViewController;
@@ -16,7 +18,6 @@ use App\Http\Controllers\PM\PaymentRequestController;
 // Pengajuan bersama lintas role
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 /*
 |--------------------------------------------------------------------------
@@ -41,6 +42,11 @@ Route::middleware('guest')->group(function () {
 */
 
 Route::middleware(['auth', 'active'])->group(function () {
+    Route::middleware('role:Administrator Sistem')->prefix('reports')->name('reports.')->group(function () {
+        Route::get('/', [ReportController::class, 'index'])->name('index');
+        Route::get('/preview', [ReportController::class, 'preview'])->name('preview');
+        Route::get('/download', [ReportController::class, 'download'])->name('download');
+    });
 
     /*
     |--------------------------------------------------------------------------
@@ -48,9 +54,8 @@ Route::middleware(['auth', 'active'])->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::get('/dashboard', function () {
-        return Inertia::render('Admin/Dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
 
     /*
     |--------------------------------------------------------------------------
