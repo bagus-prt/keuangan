@@ -1,0 +1,23 @@
+{
+  "resources/js/Pages/Auth/images/building.png": {
+    "file": "assets/building-QOrLiEID.png",
+    "src": "resources/js/Pages/Auth/images/building.png"
+  },
+  "resources/js/Pages/Auth/images/maraga-logo.png": {
+    "file": "assets/maraga-logo-DRs9kTvJ.png",
+    "src": "resources/js/Pages/Auth/images/maraga-logo.png"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-DkZnTEJc.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "css": [
+      "assets/app-Ck9NN4Jj.css"
+    ],
+    "assets": [
+      "assets/maraga-logo-DRs9kTvJ.png",
+      "assets/building-QOrLiEID.png"
+    ]
+  }
+}
